@@ -17,6 +17,14 @@ A PWA update prompt runs in the old bundle until the user reloads. A build-time 
 pnpm add @jswork/app-version-channel
 ```
 
+## Documentation
+
+- Online: https://afeiship.github.io/app-version-channel/
+- Local development: `pnpm docs:dev`
+- Production build: `pnpm docs:build`
+
+The Rspress source files live in [`__site__/`](https://github.com/afeiship/app-version-channel/tree/main/__site__), and the deployed Pages artifact is built from `doc_build`.
+
 The `vite` and `react` dependencies are optional peer dependencies:
 
 - Import `@jswork/app-version-channel/vite` only in Vite projects.

@@ -110,6 +110,19 @@ app-version-channel/
 └── package.json
 ```
 
+## Documentation
+
+Rspress source files are stored in `__site__/docs`; the Rspress config is `__site__/rspress.config.ts`.
+
+```bash
+pnpm docs:dev    # local documentation server
+pnpm docs:build  # build static site into doc_build
+```
+
+The GitHub Pages workflow uses the official Pages artifact flow: `actions/upload-pages-artifact` uploads `doc_build`, then `actions/deploy-pages` publishes it. No `gh-pages` branch is used.
+
+Online documentation: https://afeiship.github.io/app-version-channel/
+
 ## Development
 
 ```bash

@@ -28,6 +28,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `outExtension` 将产物重命名为 `.<format>.js`
 - 无 UMD 构建（如需要由独立项目处理）
 
+文档：
+- Rspress 源文件放在 `__site__/`，Markdown 在 `__site__/docs/`
+- `pnpm docs:build` 输出 `doc_build`
+- GitHub Actions 使用官方 Pages artifact 方案部署，不创建 `gh-pages` 分支
+
 发布链路：`prepublishOnly`（build + test）作为 npm publish 兜底；release-it hooks 使用 **pnpm**，其中包含个人机器依赖（`t2k`、`cnpm sync`、GitHub proxy）——除非明确要求，否则保留它们。
 
 ## 约定

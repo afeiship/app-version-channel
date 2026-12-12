@@ -10,3 +10,6 @@ pnpm-lock.yaml
 .idea
 .vscode
 dist
+doc_build
+__site__/doc_build
+.rspress
