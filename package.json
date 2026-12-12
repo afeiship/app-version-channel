@@ -1,6 +1,6 @@
 {
   "name": "@jswork/app-version-channel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Latest app version metadata channel for Vite PWA update prompts.",
   "npmClient": "pnpm",
   "main": "dist/index.cjs.js",
