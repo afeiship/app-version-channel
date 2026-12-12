@@ -9,7 +9,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 常用命令
 
 - `pnpm typecheck` — TypeScript 类型检查
-- `pnpm build` — tsup 构建（CJS + ESM + dts）
+- `pnpm build` — rslib 构建（CJS + ESM + dts）
+- `pnpm dev` — rslib watch 模式（增量构建）
 - `bun test` — 运行测试（bun test runner，不是 jest/vitest）
 - `bun test __tests__/fetch-version-meta.spec.ts` — 运行单个测试文件
 - `pnpm release` — release-it 发布（版本号 → 构建 → GitHub release；hooks 配置在 `.release-it.json`）
@@ -22,10 +23,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `src/vite.ts`：Vite 构建插件与 Workbox 配置辅助。
 - `src/react.ts`：React Hook，用于 PWA `needRefresh` 状态下读取最新版本。
 
-构建配置（tsup.config.ts）：
-- 产出 `index`、`vite`、`react` 三个 entry 的 CJS 和 ESM，含 dts 和 banner（`@jswork/tsup-banner`）
-- `react` 和 `vite` 是 optional peer dependencies，不打进运行时依赖
-- `outExtension` 将产物重命名为 `.<format>.js`
+构建配置（rslib.config.ts）：
+- `lib` 拆成 esm / cjs 两项，分别声明 dts，产出 `index`、`vite`、`react` 三个 entry，含 dts 和 banner
+- 产物命名为 `[name].esm.js` / `[name].cjs.js`，与 package.json 的 exports 对齐
+- `react` 和 `vite` 通过 `output.externals` 外部化，不打进运行时依赖
+- `bundle` 默认开启；多 entry 共享的模块会被拆成 `z~*.esm.js` chunk（ESM 侧唯一共享产物）
 - 无 UMD 构建（如需要由独立项目处理）
 
 文档：

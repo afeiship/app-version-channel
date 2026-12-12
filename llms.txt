@@ -113,7 +113,7 @@ app-version-channel/
 │   ├── api.mdx
 │   └── guide/
 ├── scripts/stamp.mjs          # Write build hash into documentation SW
-├── dist/                      # tsup build output
+├── dist/                      # Rslib build output
 └── package.json
 ```
 

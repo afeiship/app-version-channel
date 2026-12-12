@@ -30,14 +30,15 @@
   "sideEffects": false,
   "prettier": "@jswork/style-guide/prettier",
   "scripts": {
-    "build": "tsup",
+    "build": "rslib",
     "typecheck": "tsc --noEmit",
     "test": "bun test",
     "docs:dev": "rspress dev -c __site__/rspress.config.ts",
     "docs:build": "rspress build -c __site__/rspress.config.ts && node scripts/stamp.mjs",
     "docs:preview": "rspress preview",
     "release": "release-it",
-    "prepublishOnly": "pnpm build && bun test"
+    "prepublishOnly": "pnpm build && bun test",
+    "dev": "rslib --watch"
   },
   "license": "MIT",
   "peerDependencies": {
@@ -56,15 +57,13 @@
     "@jswork/build-stamp": "^1.0.1",
     "@jswork/react-pwa-promotion": "^1.1.1",
     "@jswork/style-guide": "^1.0.3",
-    "@jswork/tsup-banner": "^1.0.4",
-    "@swc/core": "^1.5.5",
+    "@rslib/core": "^1.1.2",
     "@types/node": "^20.12.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "prettier": "^3.3.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tsup": "^8.2.4",
     "typescript": "^5.5.4",
     "vite": "^8.3.0"
   },
