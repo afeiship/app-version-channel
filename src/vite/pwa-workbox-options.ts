@@ -1,0 +1,36 @@
+/**
+ * Workbox options returned by the version JSON helper.
+ * The shape intentionally matches the `workbox` option accepted by `vite-plugin-pwa`.
+ */
+export interface VersionJsonWorkboxOptions {
+  /** Metadata file name, defaults to `version.json`. */
+  fileName?: string;
+}
+
+/**
+ * Return Workbox options that prevent the version JSON from being precached
+ * and force future Service Worker requests for it to go to the network.
+ *
+ * @example
+ * ```ts
+ * import { VitePWA } from 'vite-plugin-pwa';
+ * import { versionJsonWorkboxOptions } from '@jswork/app-version-channel/vite';
+ *
+ * VitePWA({
+ *   workbox: versionJsonWorkboxOptions(),
+ * });
+ * ```
+ */
+export function versionJsonWorkboxOptions(options: VersionJsonWorkboxOptions = {}) {
+  const fileName = options.fileName ?? 'version.json';
+
+  return {
+    globIgnores: [`**/${fileName}`],
+    runtimeCaching: [
+      {
+        urlPattern: ({ url }: { url: URL }) => url.pathname.endsWith(`/${fileName}`),
+        handler: 'NetworkOnly',
+      },
+    ],
+  };
+}

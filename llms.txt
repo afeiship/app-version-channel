@@ -1,0 +1,130 @@
+# app-version-channel
+
+> Latest app version metadata channel for Vite PWA update prompts.
+
+## Overview
+
+`app-version-channel` solves the PWA version lag problem: an update prompt runs in the old bundle before reload, so build-time constants such as `__APP_VERSION__` still show the old installed version. This package generates a separate `version.json`, excludes it from Service Worker precache, and reads it over the network when a PWA update becomes available.
+
+## Installation
+
+```bash
+pnpm add @jswork/app-version-channel
+```
+
+## Quick Start
+
+### Vite plugin
+
+```ts
+import { appVersionJsonPlugin, versionJsonWorkboxOptions } from '@jswork/app-version-channel/vite';
+
+export default {
+  plugins: [
+    appVersionJsonPlugin({ meta: { commit: process.env.GIT_COMMIT } }),
+    VitePWA({ workbox: versionJsonWorkboxOptions() }),
+  ],
+};
+```
+
+### React hook
+
+```tsx
+import { useLatestVersion } from '@jswork/app-version-channel/react';
+
+const latestVersion = useLatestVersion(needRefresh, {
+  base: import.meta.env.BASE_URL,
+});
+```
+
+### Core reader
+
+```ts
+import { fetchVersionMeta } from '@jswork/app-version-channel';
+
+const meta = await fetchVersionMeta({ base: import.meta.env.BASE_URL });
+```
+
+## API
+
+### `fetchVersionMeta(options?)`
+
+Reads version metadata with `cache: 'no-store'` and a timestamp query.
+
+- `options.base` - Application base path, usually `import.meta.env.BASE_URL`.
+- `options.fileName` - Metadata file name, default `version.json`.
+- `options.signal` - Optional `AbortSignal`.
+- Returns `Promise<VersionMeta>`.
+
+```ts
+interface VersionMeta {
+  version: string;
+  buildTime: string;
+  [key: string]: unknown;
+}
+```
+
+### `appVersionJsonPlugin(options?)`
+
+Vite plugin that writes version metadata into the build output.
+
+- `options.fileName` - Metadata file name, default `version.json`.
+- `options.version` - Explicit version; falls back to `package.json` version.
+- `options.meta` - Extra metadata merged into the JSON file.
+
+### `versionJsonWorkboxOptions(options?)`
+
+Returns `vite-plugin-pwa` Workbox options that ignore the metadata file in precache and serve it with `NetworkOnly`.
+
+- `options.fileName` - Metadata file name, default `version.json`.
+
+### `useLatestVersion(enabled, options?)`
+
+React hook that returns the latest version string, or `undefined` while loading or when the request fails.
+
+- `enabled` - Usually the PWA `needRefresh` state.
+- `options.base` - Application base path.
+- `options.fileName` - Metadata file name.
+
+## Use Cases
+
+1. Show the latest available version in a PWA update prompt before reload.
+2. Keep build-time constants for the currently installed version.
+3. Provide build metadata such as commit or build time without parsing HTML or Service Worker revisions.
+4. Reuse the same version reader across Vite, Workbox, and React-based PWA projects.
+
+## Project Structure
+
+```text
+app-version-channel/
+├── src/
+│   ├── core/                  # Framework-agnostic types and reader
+│   ├── vite.ts                 # Vite plugin and Workbox helper exports
+│   ├── react.ts                # React hook exports
+│   ├── index.ts                # Core entry
+│   └── vite/
+│       ├── app-version-json-plugin.ts
+│       └── pwa-workbox-options.ts
+├── __tests__/                 # Bun test specs
+├── dist/                      # tsup build output
+└── package.json
+```
+
+## Development
+
+```bash
+pnpm install
+pnpm typecheck
+bun test
+pnpm build
+```
+
+## Links
+
+- Repository: https://github.com/afeiship/app-version-channel
+- NPM: https://www.npmjs.com/package/@jswork/app-version-channel
+- Homepage: https://js.work
+
+## License
+
+MIT
