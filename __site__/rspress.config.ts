@@ -9,7 +9,7 @@ export default defineConfig({
   root: DOC_ROOT,
   title: 'App Version Channel',
   description: 'Latest app version metadata channel for Vite PWA update prompts.',
-  lang: 'zh-CN',
+  lang: 'zh',
   base: BASE,
   route: {
     exclude: ['rspress.config.ts'],
