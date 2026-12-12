@@ -64,9 +64,9 @@ describe('versionJsonWorkboxOptions', () => {
 
     expect(options.globIgnores).toEqual(['**/app-version.json']);
 
-    const matcher = options.runtimeCaching[0].urlPattern as (params: { url: URL }) => boolean;
+    const matcher = options.runtimeCaching[0].urlPattern as RegExp;
 
-    expect(matcher({ url: new URL('https://example.com/apps/app-version.json?t=1') })).toBe(true);
-    expect(matcher({ url: new URL('https://example.com/apps/other.json') })).toBe(false);
+    expect(matcher.test('https://example.com/apps/app-version.json?t=1')).toBe(true);
+    expect(matcher.test('https://example.com/apps/other.json')).toBe(false);
   });
 });

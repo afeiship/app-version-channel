@@ -7,9 +7,17 @@ export interface VersionJsonWorkboxOptions {
   fileName?: string;
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /**
  * Return Workbox options that prevent the version JSON from being precached
  * and force future Service Worker requests for it to go to the network.
+ *
+ * The matcher is a RegExp rather than a closure: Workbox serializes runtime
+ * caching matchers into the generated SW, so a closure over `fileName` would
+ * leave an unresolved reference in the Service Worker.
  *
  * @example
  * ```ts
@@ -28,7 +36,7 @@ export function versionJsonWorkboxOptions(options: VersionJsonWorkboxOptions = {
     globIgnores: [`**/${fileName}`],
     runtimeCaching: [
       {
-        urlPattern: ({ url }: { url: URL }) => url.pathname.endsWith(`/${fileName}`),
+        urlPattern: new RegExp(`/${escapeRegExp(fileName)}(?:\\?|$)`),
         handler: 'NetworkOnly' as const
       }
     ]
