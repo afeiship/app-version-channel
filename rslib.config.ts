@@ -40,7 +40,8 @@ export default defineConfig({
     },
     {
       format: 'cjs',
-      dts: true,
+      // 声明文件两种格式共用同一批 .d.ts，只在 esm 项生成，避免两个 lib 并发写同一个文件
+      dts: false,
       output: { filename: { js: '[name].cjs.js' } }
     }
   ]
