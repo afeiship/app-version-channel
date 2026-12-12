@@ -106,20 +106,27 @@ app-version-channel/
 │       ├── app-version-json-plugin.ts
 │       └── pwa-workbox-options.ts
 ├── __tests__/                 # Bun test specs
+├── __site__/
+│   ├── public/                # Documentation PWA manifest, icons, sw.js
+│   ├── _pwa-update.tsx        # Rspress global PWA update component
+│   ├── index.mdx
+│   ├── api.mdx
+│   └── guide/
+├── scripts/stamp.mjs          # Write build hash into documentation SW
 ├── dist/                      # tsup build output
 └── package.json
 ```
 
 ## Documentation
 
-Rspress source files are stored in `__site__/docs`; the Rspress config is `__site__/rspress.config.ts`.
+Rspress v2 source files are stored in `__site__/`; the Rspress config is the root `rspress.config.ts`.
 
 ```bash
 pnpm docs:dev    # local documentation server
-pnpm docs:build  # build static site into doc_build
+pnpm docs:build  # stamp SW build ID and build static site into doc_build
 ```
 
-The GitHub Pages workflow uses the official Pages artifact flow: `actions/upload-pages-artifact` uploads `doc_build`, then `actions/deploy-pages` publishes it. No `gh-pages` branch is used.
+The documentation site is itself a PWA: `__site__/public/sw.js` is registered by `_pwa-update.tsx`, and `@jswork/react-pwa-promotion/native` shows the waiting-update prompt. The GitHub Pages workflow uses the official Pages artifact flow: `actions/upload-pages-artifact` uploads `doc_build`, then `actions/deploy-pages` publishes it. No `gh-pages` branch is used.
 
 Online documentation: https://afeiship.github.io/app-version-channel/
 

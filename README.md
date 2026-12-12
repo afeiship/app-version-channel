@@ -23,7 +23,7 @@ pnpm add @jswork/app-version-channel
 - Local development: `pnpm docs:dev`
 - Production build: `pnpm docs:build`
 
-The Rspress source files live in [`__site__/`](https://github.com/afeiship/app-version-channel/tree/main/__site__), and the deployed Pages artifact is built from `doc_build`.
+The Rspress source lives in [`__site__/`](https://github.com/afeiship/app-version-channel/tree/main/__site__), including Markdown routes, PWA manifest/icons/Service Worker, and the update-prompt global component. `pnpm docs:build` stamps the SW build ID and writes the static site to `doc_build`; GitHub Actions publishes that artifact without a `gh-pages` branch.
 
 The `vite` and `react` dependencies are optional peer dependencies:
 

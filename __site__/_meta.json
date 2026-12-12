@@ -1,0 +1,18 @@
+[
+  "index",
+  {
+    "type": "file",
+    "name": "guide/vite",
+    "label": "Vite 配置"
+  },
+  {
+    "type": "file",
+    "name": "guide/react",
+    "label": "React Hook"
+  },
+  {
+    "type": "file",
+    "name": "api",
+    "label": "API"
+  }
+]
