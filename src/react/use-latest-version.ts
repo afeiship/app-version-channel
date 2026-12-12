@@ -26,7 +26,10 @@ export type UseLatestVersionOptions = Omit<FetchVersionMetaOptions, 'signal'>;
  * });
  * ```
  */
-export function useLatestVersion(enabled: boolean, options: UseLatestVersionOptions = {}): string | undefined {
+export function useLatestVersion(
+  enabled: boolean,
+  options: UseLatestVersionOptions = {}
+): string | undefined {
   const [meta, setMeta] = useState<VersionMeta | undefined>();
   const optionsKey = JSON.stringify(options);
 

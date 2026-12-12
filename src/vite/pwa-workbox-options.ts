@@ -29,8 +29,8 @@ export function versionJsonWorkboxOptions(options: VersionJsonWorkboxOptions = {
     runtimeCaching: [
       {
         urlPattern: ({ url }: { url: URL }) => url.pathname.endsWith(`/${fileName}`),
-        handler: 'NetworkOnly',
-      },
-    ],
+        handler: 'NetworkOnly'
+      }
+    ]
   };
 }

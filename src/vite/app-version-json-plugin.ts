@@ -75,11 +75,11 @@ export function appVersionJsonPlugin(options: AppVersionJsonPluginOptions = {}):
       const meta: AppVersionJsonMeta = {
         version,
         buildTime: new Date().toISOString(),
-        ...options.meta,
+        ...options.meta
       };
 
       mkdirSync(outDir, { recursive: true });
       writeFileSync(resolve(outDir, fileName), JSON.stringify(meta), 'utf8');
-    },
+    }
   };
 }

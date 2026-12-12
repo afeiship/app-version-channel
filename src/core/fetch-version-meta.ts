@@ -22,7 +22,9 @@ function normalizeBase(base: string): string {
  * console.log(meta.version);
  * ```
  */
-export async function fetchVersionMeta(options: FetchVersionMetaOptions = {}): Promise<VersionMeta> {
+export async function fetchVersionMeta(
+  options: FetchVersionMetaOptions = {}
+): Promise<VersionMeta> {
   const { base = '/', fileName = DEFAULT_FILE_NAME, signal } = options;
   const url = `${normalizeBase(base)}/${fileName}?t=${Date.now()}`;
 
@@ -31,8 +33,8 @@ export async function fetchVersionMeta(options: FetchVersionMetaOptions = {}): P
     cache: 'no-store',
     signal,
     headers: {
-      Accept: 'application/json',
-    },
+      Accept: 'application/json'
+    }
   });
 
   if (!response.ok) {
