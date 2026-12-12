@@ -3,13 +3,17 @@ import { defineConfig } from '@rspress/core';
 
 const PKG_NAME = '@jswork/app-version-channel';
 const BASE = process.env.DOC_BASE || '/';
+const DOC_ROOT = __dirname;
 
 export default defineConfig({
-  root: path.join(__dirname, '__site__'),
+  root: DOC_ROOT,
   title: 'App Version Channel',
   description: 'Latest app version metadata channel for Vite PWA update prompts.',
   lang: 'zh-CN',
   base: BASE,
+  route: {
+    exclude: ['rspress.config.ts'],
+  },
   head: [
     ['link', { rel: 'manifest', href: `${BASE}manifest.webmanifest` }],
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
@@ -20,7 +24,7 @@ export default defineConfig({
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
     ['meta', { name: 'apple-mobile-web-app-title', content: 'App Version Channel' }],
   ],
-  globalUIComponents: [path.join(__dirname, '__site__/_pwa-update.tsx')],
+  globalUIComponents: [path.join(DOC_ROOT, '_pwa-update.tsx')],
   builderConfig: {
     source: {
       define: {
@@ -29,7 +33,7 @@ export default defineConfig({
     },
     resolve: {
       alias: {
-        [PKG_NAME]: path.join(__dirname, 'src'),
+        [PKG_NAME]: path.join(DOC_ROOT, '..', 'src'),
       },
     },
   },

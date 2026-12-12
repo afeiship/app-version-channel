@@ -119,7 +119,7 @@ app-version-channel/
 
 ## Documentation
 
-Rspress v2 source files are stored in `__site__/`; the Rspress config is the root `rspress.config.ts`.
+Rspress v2 source files and `rspress.config.ts` are stored in `__site__/`; the CLI loads the config with `-c __site__/rspress.config.ts`.
 
 ```bash
 pnpm docs:dev    # local documentation server

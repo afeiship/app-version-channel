@@ -29,7 +29,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - 无 UMD 构建（如需要由独立项目处理）
 
 文档：
-- Rspress v2 源文件放在 `__site__/`，配置在根目录 `rspress.config.ts`
+- Rspress v2 源文件和配置都放在 `__site__/`，CLI 通过 `-c __site__/rspress.config.ts` 加载
 - `__site__/public/sw.js`、manifest、图标和 `__site__/_pwa-update.tsx` 用于文档站 PWA
 - `pnpm docs:build` 先构建 Rspress，再由 `scripts/stamp.mjs` 把构建指纹写入 SW，输出 `doc_build`
 - GitHub Actions 使用官方 Pages artifact 方案部署，不创建 `gh-pages` 分支
